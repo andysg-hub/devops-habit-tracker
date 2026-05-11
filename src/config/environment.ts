@@ -1,0 +1,14 @@
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error(
+    "Missing required environment variables: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY. " +
+      "Copy .env.local.example to .env.local and fill in your Supabase credentials."
+  );
+}
+
+export const environment = {
+  supabaseUrl,
+  supabaseAnonKey,
+} as const;
